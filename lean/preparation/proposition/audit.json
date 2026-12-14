@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The offset is zero, the first two values are one and two, and the recurrence at one returns two. For n equal to zero each shifted argument on the right is zero.",
+      "clause": "binomial",
+      "conclusion": "The left side uses a shifted odd argument. The right side uses Nat.choose (m + 1) k with k in Finset.range (m + 2), giving precisely the stated upper endpoint.",
+      "definitions": "The recursive definition has value one at zero. Summing base-two digits counts ones and dividing a natural number by two rounds down.",
+      "dependencies": "The weight is the sum of Nat.digits 2, matching the definition of wt in the cited DyadicRowPolynomialRecurrence module.",
+      "hypotheses": "The formula requires only nonnegative integral indices. No restriction removes zero or odd inputs.",
+      "nonvacuity": "At m equal to zero and n equal to one both sides evaluate to six. The target quantifies over every larger pair as well.",
+      "quantifiers": "Both indices are universally quantified in Lean over the natural numbers.",
+      "scope_and_credit": "The April 2023 conjecture belongs to Mikhail Kurkov and the sequence to Antti Karttunen. The prior-solution reference points to the full Trureturing result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e98090574b88ae148c3ea9bf9f383634e49560cb5ed6cb19454cb8bd53bf8da",
+  "repository": "lean4human/L4H-20261210-141244-ECAF-KurkovA284005BinaryWeightBinomialIdentity",
+  "reviewer_operation": "site-review-YM_laLWJmGXFwV0-q9NSGmDMez7JiysRwcfLH0n5xNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A284005 revision 106 lists the formula under Kurkov's name with the inclusive bounds and initial condition. The frozen manuscript and both language versions preserve these data. The cited Trureturing declaration proves this same assertion with the same binary digit weight.",
+  "source_digest": "b336e23eb192dac8010a68a7ce49760c58effcb7fe111d269b07e6d000c1c6d9",
+  "target_id": "proposition"
+}
