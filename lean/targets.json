@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6a3771fee22e648ade3bb8f25f9f0c0eecae866d9fd37e306c63ed40d96c32c2",
-      "source": {
-        "revision": "94b4a3df73c2a294396a7c52fbc37d76088ca4d4",
-        "path": "README.md",
-        "sha256": "b336e23eb192dac8010a68a7ce49760c58effcb7fe111d269b07e6d000c1c6d9",
-        "authors": [
-          "Mikhail Kurkov"
-        ],
-        "locator": "OEIS A284005, FORMULA (%F), final item by Mikhail Kurkov dated April 24, 2023. “Conjecture: a(2^m*(2n+1)) = Sum_{k=0..m+1} binomial(m+1, k)*a(2^k*n) for m >= 0, n >= 0 with a(0) = 1.” See the sequence name (%N), offset (%O), and displayed terms for the recurrence and initial values.",
-        "prior_credit": "Antti Karttunen authored the OEIS sequence entry. Mikhail Kurkov proposed this identity on April 24, 2023. TrureTuring proves the identity for all natural m and n in D5.S1.Digit.KurkovWeightProductBinomial.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every $m,n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$, the sequence $a$ satisfies\n\n$$\na\\bigl(2^m(2n+1)\\bigr)=\\sum_{k=0}^{m+1}\\binom{m+1}{k}\\,a(2^k n).\n$$",
@@ -35,7 +23,43 @@
           "title": "Kurkov 的二进制权重乘积二项式恒等式（OEIS A284005）",
           "value": "该恒等式把奇数下标 $2n+1$ 作二进制移位后的数列值，写成下标 $n$ 作二进制移位所得各项的二项式加权和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At index one the extended recurrence gives two. When both parameters are zero the two terms add to two.",
+        "correspondence": {
+          "conclusion": "The value at two to the power m times the odd integer 2n+1 equals the binomial sum of the values at two to the power k times n.",
+          "correspondence": "Natural division by two takes the floor. The base-two digit sum gives the binary weight. The finite range includes both endpoints from zero through m+1.",
+          "definitions": "The NAME recurrence uses A000120, the count of ones in base two. The displayed terms and offset fix the values at zero and one.",
+          "hypotheses": "Both indices range independently over the natural numbers with zero included.",
+          "reviewer": "site-review-YM_laLWJmGXFwV0-q9NSGmDMez7JiysRwcfLH0n5xNc",
+          "scope": "Only Kurkov's April 24 identity is claimed. The 2019 recurrence and the March 2023 transform have separate statements.",
+          "source_statement": "The final FORMULA entry of OEIS A284005, dated April 24, 2023, asks for the binomial identity for all nonnegative m and n."
+        },
+        "dependencies": "OEIS A284005 and A000120 specify the data. Mathlib provides digits, natural division, binomial coefficients and finite sums.",
+        "domains": "The parameters m and n and all sequence values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "2e08f0b35b903df7194607e61952cad190526ded168c3b21d31abecec3a1a93f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e98090574b88ae148c3ea9bf9f383634e49560cb5ed6cb19454cb8bd53bf8da"
+        },
+        "nonvacuity": "There are no conditional premises and the recursive argument strictly decreases for positive input.",
+        "preparer": "site-publication-94b4a3df73c2a294396a7c52fbc37d76088ca4d4",
+        "reviewer": "site-review-YM_laLWJmGXFwV0-q9NSGmDMez7JiysRwcfLH0n5xNc",
+        "source_sha256": "b336e23eb192dac8010a68a7ce49760c58effcb7fe111d269b07e6d000c1c6d9",
+        "target_digest": "6a3771fee22e648ade3bb8f25f9f0c0eecae866d9fd37e306c63ed40d96c32c2"
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A284005, FORMULA (%F), final item by Mikhail Kurkov dated April 24, 2023. “Conjecture: a(2^m*(2n+1)) = Sum_{k=0..m+1} binomial(m+1, k)*a(2^k*n) for m >= 0, n >= 0 with a(0) = 1.” See the sequence name (%N), offset (%O), and displayed terms for the recurrence and initial values.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen authored the OEIS sequence entry. Mikhail Kurkov proposed this identity on April 24, 2023. TrureTuring proves the identity for all natural m and n in D5.S1.Digit.KurkovWeightProductBinomial.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "94b4a3df73c2a294396a7c52fbc37d76088ca4d4",
+        "sha256": "b336e23eb192dac8010a68a7ce49760c58effcb7fe111d269b07e6d000c1c6d9"
+      },
+      "state": "ready",
+      "target_digest": "6a3771fee22e648ade3bb8f25f9f0c0eecae866d9fd37e306c63ed40d96c32c2"
     }
   }
 }
